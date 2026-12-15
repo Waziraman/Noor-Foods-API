@@ -51,6 +51,7 @@ class ProductBase(SQLModel):
     stock_quantity: int = Field(default=0, ge=0)
     is_discontinued: bool = False
     attributes: dict[str, Any] = Field(default_factory=dict, sa_type=JSONB)
+    image_path: str | None = Field(default=None, nullable=True)
 
 
 class Product(ProductBase, table=True):
@@ -59,6 +60,7 @@ class Product(ProductBase, table=True):
     product_id: int | None = Field(default=None, primary_key=True)
     sku: str = Field(sa_type=Text, unique=True)
     added_on: date = Field(default_factory=date.today)
+    is_deleted: bool = Field(default=False, nullable=False)
 
 
 class ProductCreate(ProductBase):

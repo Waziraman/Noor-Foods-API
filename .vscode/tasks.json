@@ -1,0 +1,38 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Noor Foods API",
+            "type": "process",
+            "command": "uv",
+            "args": [
+                "run",
+                "python",
+                "-m",
+                "uvicorn",
+                "noor_foods_api.main:app",
+                "--app-dir",
+                "src",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8001"
+            ],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "noor-foods-api",
+                "pattern": {
+                    "regexp": "^$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Started server process",
+                    "endsPattern": "Application startup complete"
+                }
+            },
+            "runOptions": {
+                "instanceLimit": 1
+            }
+        }
+    ]
+}

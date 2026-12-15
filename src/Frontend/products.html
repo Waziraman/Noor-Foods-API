@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Noor Foods | Products</title>
+    <meta name="theme-color" content="#f7f6f1">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/daisyui@5"
+        rel="stylesheet"
+        type="text/css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/app.css?v=2">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="navbar app-shell min-h-[76px] px-0">
+            <a href="index.html" class="flex flex-1 items-center gap-3" aria-label="Noor Foods home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-2.6-6-6-6-10.2C6 7 8.3 4 12 3c3.7 1 6 4 6 7.8C18 15 16 18.4 12 21Z"/><path d="M12 20V8m0 7 4-4m-4 1-3-3"/></svg>
+                </span>
+                <span class="leading-tight"><span class="block text-[1.05rem] font-extrabold tracking-tight text-[#17231d]">Noor Foods</span><span class="block text-[.68rem] font-semibold tracking-[.13em] text-[#849087] uppercase">Market &amp; Supply</span></span>
+            </a>
+            <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+                <a href="index.html" class="nav-link rounded-full px-4 py-2" data-page="index.html">Overview</a>
+                <a href="products.html" class="nav-link rounded-full px-4 py-2" data-page="products.html">Products</a>
+                <a href="categories.html" class="nav-link rounded-full px-4 py-2" data-page="categories.html">Categories</a>
+                <a href="orders.html" class="nav-link rounded-full px-4 py-2" data-page="orders.html">Orders</a>
+            </nav>
+            <div class="dropdown dropdown-end md:hidden">
+                <button tabindex="0" class="btn btn-ghost btn-circle" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+                <ul tabindex="0" class="menu dropdown-content z-30 mt-3 w-52 rounded-2xl border border-[#e7e9e2] bg-white p-2 shadow-xl">
+                    <li><a href="index.html" class="nav-link" data-page="index.html">Overview</a></li><li><a href="products.html" class="nav-link" data-page="products.html">Products</a></li><li><a href="categories.html" class="nav-link" data-page="categories.html">Categories</a></li><li><a href="orders.html" class="nav-link" data-page="orders.html">Orders</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-shell py-8 md:py-12">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div>
+                <p class="eyebrow">Inventory / Product catalog</p>
+                <h1 class="page-title mt-3">Products</h1>
+                <p class="muted-copy mt-3 max-w-xl leading-6">A clear view of your catalog, pricing, and stock — all in one place.</p>
+            </div>
+            <button class="btn btn-success rounded-xl px-5 shadow-sm" onclick="openProductForm()">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                Add product
+            </button>
+        </div>
+
+        <!-- Notifications -->
+        <div id="message-container" class="mb-5"></div>
+
+        <!-- Search and Filter -->
+        <div class="soft-card mb-7">
+
+            <div class="p-5 md:p-6">
+                <div class="mb-4">
+                    <p class="eyebrow">Find something fast</p>
+                    <h2 class="mt-1 text-lg font-bold text-[#17231d]">Search &amp; filter inventory</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Search products..."
+                        class="input input-bordered w-full rounded-xl"
+                    >
+
+                    <select
+                        id="category-filter"
+                        class="select select-bordered w-full rounded-xl"
+                    >
+                        <option value="">All Categories</option>
+                    </select>
+
+                    <select
+                        id="stock-filter"
+                        class="select select-bordered w-full rounded-xl"
+                    >
+                        <option value="">All Stock</option>
+                        <option value="true">In Stock</option>
+                        <option value="false">Out of Stock</option>
+                    </select>
+
+                </div>
+
+                <button id="search-btn" class="btn btn-outline btn-success mt-4 rounded-xl px-5">
+                    Search Products
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Products -->
+        <div
+            id="products-container"
+            class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
+            <div class="col-span-full text-center p-10">
+                <span class="loading loading-spinner loading-lg text-success"></span>
+                <p class="mt-3">Loading products...</p>
+            </div>
+        </div>
+
+        <!-- Product Form Modal -->
+        <dialog id="product-modal" class="modal">
+
+            <div class="modal-box max-w-2xl rounded-3xl bg-[#fbfcf9]">
+
+                <h3 id="form-title" class="font-bold text-2xl mb-5">
+                    Add Product
+                </h3>
+
+                <form id="product-form" class="space-y-4">
+
+                    <input type="hidden" id="product-id">
+
+                    <div>
+                        <label class="label">Product Name</label>
+                        <input
+                            type="text"
+                            id="product-name"
+                            class="input input-bordered w-full"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div>
+                            <label class="label">SKU</label>
+                            <input
+                                type="text"
+                                id="product-sku"
+                                class="input input-bordered w-full"
+                                required
+                                minlength="3"
+                            >
+                        </div>
+
+                        <div>
+                            <label class="label">Unit Price</label>
+                            <input
+                                type="number"
+                                id="product-price"
+                                class="input input-bordered w-full"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label class="label">Category</label>
+                            <select
+                                id="product-category"
+                                class="select select-bordered w-full"
+                                required
+                            >
+                                <option value="">Select Category</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="label">Supplier ID</label>
+                            <input
+                                type="number"
+                                id="product-supplier"
+                                class="input input-bordered w-full"
+                                min="1"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label class="label">Stock Quantity</label>
+                            <input
+                                type="number"
+                                id="product-quantity"
+                                class="input input-bordered w-full"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label class="label">Image Path</label>
+                            <input
+                                type="text"
+                                id="product-image"
+                                class="input input-bordered w-full"
+                                placeholder="/images/burger.jpg"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div>
+                        <label class="label">Attributes (JSON)</label>
+                        <textarea
+                            id="product-attributes"
+                            class="textarea textarea-bordered w-full"
+                            rows="3"
+                        >{}</textarea>
+                    </div>
+
+                    <label class="label cursor-pointer justify-start gap-3">
+                        <input
+                            type="checkbox"
+                            id="product-discontinued"
+                            class="checkbox checkbox-success"
+                        >
+                        <span>Discontinued Product</span>
+                    </label>
+
+                    <div class="modal-action">
+
+                        <button
+                            type="button"
+                            class="btn"
+                            onclick="closeProductForm()"
+                        >
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="save-product-btn"
+                            class="btn btn-success"
+                        >
+                            Save Product
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <form method="dialog" class="modal-backdrop">
+                <button>close</button>
+            </form>
+
+        </dialog>
+
+    </main>
+
+    <footer class="site-footer mt-8"><div class="app-shell flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between"><span class="font-bold text-[#4c5d50]">Noor Foods</span><span>Thoughtful essentials. Smooth operations.</span></div></footer>
+
+    <script src="js/api.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script src="js/products.js?v=3"></script>
+
+</body>
+</html>

@@ -8,3 +8,13 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

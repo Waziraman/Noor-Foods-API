@@ -1,21 +1,43 @@
 import logging
 import time
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 
 from fastapi import FastAPI, Request, Response, status
-from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
 
 from .config import configure_logging, get_settings
 from .crud import OrderNotPossible
 from .routers import categories, orders, products
 
-configure_logging(debug=get_settings().debug)
+settings = get_settings()
+configure_logging(debug=settings.debug)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Noor Foods API",
     description="Products, orders and stock for Noor Foods.",
+)
+
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "Frontend"
+FRONTEND_IMAGES = FRONTEND_DIR / "images"
+
+app.mount(
+    "/images",
+    StaticFiles(directory=FRONTEND_IMAGES),
+    name="images",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_origin_regex=settings.cors_origin_regex,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(categories.router)
@@ -65,5 +87,12 @@ def handle_order_not_possible(
 
 
 @app.get("/")
-def read_root() -> dict[str, str]:
-    return {"app": "Noor Foods API", "docs": "/docs"}
+def serve_frontend() -> FileResponse:
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+app.mount(
+    "/",
+    StaticFiles(directory=FRONTEND_DIR),
+    name="frontend",
+)

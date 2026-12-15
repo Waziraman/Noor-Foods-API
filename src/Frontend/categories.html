@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6f1">
+    <title>Noor Foods | Categories</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/app.css?v=2">
+</head>
+<body>
+    <header class="topbar">
+        <div class="navbar app-shell min-h-[76px] px-0">
+            <a href="index.html" class="flex flex-1 items-center gap-3" aria-label="Noor Foods home">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-2.6-6-6-6-10.2C6 7 8.3 4 12 3c3.7 1 6 4 6 7.8C18 15 16 18.4 12 21Z"/><path d="M12 20V8m0 7 4-4m-4 1-3-3"/></svg></span>
+                <span class="leading-tight"><span class="block text-[1.05rem] font-extrabold tracking-tight text-[#17231d]">Noor Foods</span><span class="block text-[.68rem] font-semibold tracking-[.13em] text-[#849087] uppercase">Market &amp; Supply</span></span>
+            </a>
+            <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+                <a href="index.html" class="nav-link rounded-full px-4 py-2" data-page="index.html">Overview</a>
+                <a href="products.html" class="nav-link rounded-full px-4 py-2" data-page="products.html">Products</a>
+                <a href="categories.html" class="nav-link rounded-full px-4 py-2" data-page="categories.html">Categories</a>
+                <a href="orders.html" class="nav-link rounded-full px-4 py-2" data-page="orders.html">Orders</a>
+            </nav>
+            <div class="dropdown dropdown-end md:hidden">
+                <button tabindex="0" class="btn btn-ghost btn-circle" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+                <ul tabindex="0" class="menu dropdown-content z-30 mt-3 w-52 rounded-2xl border border-[#e7e9e2] bg-white p-2 shadow-xl">
+                    <li><a href="index.html" class="nav-link" data-page="index.html">Overview</a></li><li><a href="products.html" class="nav-link" data-page="products.html">Products</a></li><li><a href="categories.html" class="nav-link" data-page="categories.html">Categories</a></li><li><a href="orders.html" class="nav-link" data-page="orders.html">Orders</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-shell py-8 md:py-12">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div>
+                <p class="eyebrow">Inventory / Organization</p>
+                <h1 class="page-title mt-3">Categories</h1>
+                <p class="muted-copy mt-3 max-w-xl leading-6">Your catalog, neatly grouped so the right essentials are always easy to find.</p>
+            </div>
+            <button class="btn btn-outline btn-success rounded-xl px-5" onclick="loadCategories()">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+                Refresh list
+            </button>
+        </div>
+
+        <div id="message-container" class="mb-5"></div>
+        <section class="soft-card p-5 md:p-7">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="eyebrow">The catalog</p>
+                    <h2 class="mt-1 text-xl font-bold text-[#17231d]">All categories</h2>
+                </div>
+                <span class="badge border-[#dce9da] bg-[#edf5eb] px-3 py-3 font-semibold text-[#39734c]">Product organization</span>
+            </div>
+            <div class="table-shell overflow-x-auto">
+                <table class="table table-zebra">
+                    <thead><tr><th>Category ID</th><th>Category name</th></tr></thead>
+                    <tbody id="categories-container">
+                        <tr><td colspan="2"><span class="loading loading-spinner loading-sm text-success"></span> <span class="ml-2">Loading categories...</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="mt-6 grid gap-4 md:grid-cols-2">
+            <div class="stat-card flex items-start gap-4 p-5">
+                <span class="stat-icon shrink-0"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+                <div><h3 class="font-bold text-[#17231d]">A place for every product</h3><p class="muted-copy mt-1 text-sm leading-6">Categories make it easier to browse and manage a growing product range.</p></div>
+            </div>
+            <div class="stat-card flex items-start gap-4 p-5">
+                <span class="stat-icon shrink-0"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="15" r="3"/><path d="m20.2 17.2 1.3 1.3"/></svg></span>
+                <div><h3 class="font-bold text-[#17231d]">Quick to scan</h3><p class="muted-copy mt-1 text-sm leading-6">Use the product catalog to explore items within each category.</p></div>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer mt-8"><div class="app-shell flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between"><span class="font-bold text-[#4c5d50]">Noor Foods</span><span>Thoughtful essentials. Smooth operations.</span></div></footer>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script src="js/categories.js?v=2"></script>
+</body>
+</html>

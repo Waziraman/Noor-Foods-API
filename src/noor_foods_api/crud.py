@@ -33,7 +33,7 @@ def list_products(
     limit: int = 20,
     offset: int = 0,
 ) -> list[Product]:
-    statement = select(Product)
+    statement = select(Product).where(Product.is_deleted.is_(False))
 
     if category_id is not None:
         statement = statement.where(Product.category_id == category_id)
@@ -51,7 +51,11 @@ def list_products(
 
 
 def get_product(session: Session, product_id: int) -> Product | None:
-    return session.get(Product, product_id)
+    statement = select(Product).where(
+        Product.product_id == product_id,
+        Product.is_deleted.is_(False),
+    )
+    return session.exec(statement).first()
 
 
 def create_product(session: Session, payload: ProductCreate) -> Product:
@@ -73,7 +77,9 @@ def update_product(
 
 
 def delete_product(session: Session, product: Product) -> None:
-    session.delete(product)
+    product.is_deleted = True
+    product.is_discontinued = True
+    session.add(product)
     session.commit()
 
 
@@ -137,7 +143,11 @@ def create_order(
             product = session.get(
                 Product, line.product_id, with_for_update=True
             )
-            if product is None or product.is_discontinued:
+            if (
+                product is None
+                or product.is_deleted
+                or product.is_discontinued
+            ):
                 raise OrderNotPossible(
                     f"Product {line.product_id} is not for sale"
                 )

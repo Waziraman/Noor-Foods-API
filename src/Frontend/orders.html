@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f6f1">
+    <title>Noor Foods | Orders</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/app.css?v=2">
+</head>
+<body>
+    <header class="topbar">
+        <div class="navbar app-shell min-h-[76px] px-0">
+            <a href="index.html" class="flex flex-1 items-center gap-3" aria-label="Noor Foods home">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-2.6-6-6-6-10.2C6 7 8.3 4 12 3c3.7 1 6 4 6 7.8C18 15 16 18.4 12 21Z"/><path d="M12 20V8m0 7 4-4m-4 1-3-3"/></svg></span>
+                <span class="leading-tight"><span class="block text-[1.05rem] font-extrabold tracking-tight text-[#17231d]">Noor Foods</span><span class="block text-[.68rem] font-semibold tracking-[.13em] text-[#849087] uppercase">Market &amp; Supply</span></span>
+            </a>
+            <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+                <a href="index.html" class="nav-link rounded-full px-4 py-2" data-page="index.html">Overview</a>
+                <a href="products.html" class="nav-link rounded-full px-4 py-2" data-page="products.html">Products</a>
+                <a href="categories.html" class="nav-link rounded-full px-4 py-2" data-page="categories.html">Categories</a>
+                <a href="orders.html" class="nav-link rounded-full px-4 py-2" data-page="orders.html">Orders</a>
+            </nav>
+            <div class="dropdown dropdown-end md:hidden">
+                <button tabindex="0" class="btn btn-ghost btn-circle" aria-label="Open navigation menu"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+                <ul tabindex="0" class="menu dropdown-content z-30 mt-3 w-52 rounded-2xl border border-[#e7e9e2] bg-white p-2 shadow-xl">
+                    <li><a href="index.html" class="nav-link" data-page="index.html">Overview</a></li><li><a href="products.html" class="nav-link" data-page="products.html">Products</a></li><li><a href="categories.html" class="nav-link" data-page="categories.html">Categories</a></li><li><a href="orders.html" class="nav-link" data-page="orders.html">Orders</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-shell py-8 md:py-12">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-5">
+            <div>
+                <p class="eyebrow">Customer care / Fulfillment</p>
+                <h1 class="page-title mt-3">Orders</h1>
+                <p class="muted-copy mt-3 max-w-xl leading-6">Every delivery starts here. Review orders and keep each status moving.</p>
+            </div>
+            <button class="btn btn-success rounded-xl px-5 shadow-sm" onclick="openOrderForm()">
+                <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                Place an order
+            </button>
+        </div>
+
+        <div id="message-container" class="mb-5"></div>
+        <section class="soft-card p-5 md:p-7">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="eyebrow">Order desk</p>
+                    <h2 class="mt-1 text-xl font-bold text-[#17231d]">Recent orders</h2>
+                </div>
+                <span class="badge border-[#dce9da] bg-[#edf5eb] px-3 py-3 font-semibold text-[#39734c]">Manage delivery status</span>
+            </div>
+            <div class="table-shell overflow-x-auto">
+                <table class="table table-zebra">
+                    <thead><tr><th>Order</th><th>Customer</th><th>Status</th><th>Delivery fee</th><th>Order date</th><th>Actions</th></tr></thead>
+                    <tbody id="orders-container">
+                        <tr><td colspan="6"><span class="loading loading-spinner loading-sm text-success"></span> <span class="ml-2">Loading orders...</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <dialog id="order-modal" class="modal">
+            <div class="modal-box max-w-2xl rounded-3xl bg-[#fbfcf9]">
+                <p class="eyebrow">New customer order</p>
+                <h3 class="mt-2 text-2xl font-bold tracking-tight text-[#17231d]">Put together an order</h3>
+                <p class="muted-copy mt-2 text-sm">Choose the customer and add the products they need.</p>
+                <form id="order-form" class="mt-6 space-y-4">
+                    <div class="form-control">
+                        <label class="label" for="customer-id">Customer ID</label>
+                        <input type="number" id="customer-id" min="1" class="input input-bordered w-full rounded-xl" placeholder="Enter existing customer ID" required>
+                    </div>
+                    <div class="divider text-xs font-bold uppercase tracking-widest text-[#849087]">Order items</div>
+                    <div id="order-items-container" class="space-y-4"></div>
+                    <button type="button" class="btn btn-outline btn-success btn-sm rounded-lg" onclick="addOrderItem()">+ Add another product</button>
+                    <div class="modal-action">
+                        <button type="button" class="btn btn-ghost rounded-xl" onclick="closeOrderForm()">Cancel</button>
+                        <button type="submit" id="place-order-btn" class="btn btn-success rounded-xl px-5">Place order</button>
+                    </div>
+                </form>
+            </div>
+            <form method="dialog" class="modal-backdrop"><button>close</button></form>
+        </dialog>
+
+        <dialog id="order-details-modal" class="modal">
+            <div class="modal-box max-w-xl rounded-3xl bg-[#fbfcf9]">
+                <p class="eyebrow">Order summary</p>
+                <h3 class="mt-2 mb-5 text-2xl font-bold tracking-tight text-[#17231d]">Order details</h3>
+                <div id="order-details-container"></div>
+                <div class="modal-action"><button class="btn btn-ghost rounded-xl" onclick="document.getElementById('order-details-modal').close()">Close</button></div>
+            </div>
+            <form method="dialog" class="modal-backdrop"><button>close</button></form>
+        </dialog>
+    </main>
+    <footer class="site-footer mt-8"><div class="app-shell flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between"><span class="font-bold text-[#4c5d50]">Noor Foods</span><span>Thoughtful essentials. Smooth operations.</span></div></footer>
+    <script src="js/api.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+    <script src="js/orders.js?v=2"></script>
+</body>
+</html>
